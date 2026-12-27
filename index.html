@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Testador de Listas</title>
+<meta name="description" content="Veja suas listas M3U, teste os canais e descubra a internet mínima de cada um.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src *; media-src * blob:; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#20304f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Listas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/180.png">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header>
+  <h1>Testador de Listas</h1>
+  <button id="instalar">Instalar</button>
+  <button id="abreAux" aria-label="Configurar servidor auxiliar">Ajustes</button>
+</header>
+<nav aria-label="Suas listas"><div id="listas"></div><button id="nova">Adicionar lista</button></nav>
+<main>
+  <section id="vazio" hidden>
+    <h2>Adicione sua primeira lista</h2>
+    <p>Cole o link M3U, escolha um arquivo ou cole o texto da lista. Tudo fica guardado só neste aparelho.</p>
+    <button class="pri" id="nova2">Adicionar lista</button>
+  </section>
+  <section id="tela" hidden>
+    <div class="topo"><h2 id="nome"></h2><button id="editar">Editar</button></div>
+    <p class="mut" id="meta"></p>
+    <p class="nota ruim" id="erro" hidden></p>
+    <p class="nota duv" id="precisaAux" hidden><span></span> <button id="abreAux2">Configurar auxiliar</button></p>
+    <p class="nota" id="conta" hidden></p>
+    <div class="nums">
+      <div><b id="nt"></b>canais</div><div class="bom"><b id="no"></b>funcionando</div><div class="ruim"><b id="nf"></b>fora do ar</div><div class="duv"><b id="nw"></b>a conferir</div>
+    </div>
+    <div class="acoes">
+      <button class="pri" id="rapido">Teste rápido (20)</button>
+      <button class="pri" id="rede">Rede ou servidor?</button>
+      <button id="todos">Testar todos</button>
+      <button id="veloc">Medir minha internet</button>
+      <button id="atualizar">Atualizar lista</button>
+      <button id="salvar">Salvar os que funcionam</button>
+    </div>
+    <p id="internet" class="mut"></p>
+    <section id="diag" aria-live="polite" hidden><h3 id="dv"></h3><p id="dw"></p><p id="dx"></p><dl id="ds"></dl><button id="copiaRel">Copiar relatório</button></section>
+    <div id="teste" hidden><div class="topo"><span id="tt" role="status"></span><button id="parar">Parar</button></div><progress id="tp"></progress></div>
+    <div class="filtros">
+      <input id="busca" type="search" placeholder="Buscar canal, filme ou série" aria-label="Buscar">
+      <select id="grupo" aria-label="Grupo"></select>
+      <select id="sit" aria-label="Situação"><option value="">Todas as situações</option><option value="ok">Funcionando</option><option value="fail">Fora do ar</option><option value="warn">A conferir</option><option value="-">Não testados</option></select>
+    </div>
+    <ul id="canais"></ul>
+    <button id="mais">Mostrar mais</button>
+    <p class="mut">Internet mínima: o consumo medido do vídeo mais 50% de folga, para uma tela. Some o valor de cada tela ligada ao mesmo tempo.</p>
+  </section>
+</main>
+
+<dialog id="dLista"><form id="fLista">
+  <h2 id="dlt"></h2>
+  <label>Nome<input id="lNome" placeholder="Ex.: Lista da sala"></label>
+  <label id="lbUrl">Link da lista<input id="lUrl" inputmode="url" placeholder="https://..." autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <div id="outros"><label>Ou escolha um arquivo .m3u<input type="file" id="lArq"></label>
+  <label>Ou cole o texto da lista<textarea id="lTxt" rows="3" placeholder="#EXTM3U"></textarea></label></div>
+  <p class="ruim" id="lErro" role="alert"></p>
+  <div class="acoes"><button class="pri" id="lOk">Salvar</button><button type="button" data-fecha>Cancelar</button><button type="button" class="ruim" id="lDel">Excluir lista</button></div>
+</form></dialog>
+
+<dialog id="dAux"><form id="fAux">
+  <h2>Servidor auxiliar</h2>
+  <p>O navegador bloqueia links que começam com http:// e muitos servidores não aceitam testes vindos de uma página. O auxiliar faz esses testes por você. O passo a passo está no arquivo LEIA-ME.md.</p>
+  <p class="mut">O link da lista, com usuário e senha, passa por ele. Use somente um auxiliar que seja seu.</p>
+  <label>Endereço<input id="aUrl" inputmode="url" placeholder="https://nome.usuario.workers.dev" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+  <label>Chave<input id="aChave" type="password" autocomplete="off"></label>
+  <p id="aMsg" role="alert"></p>
+  <div class="acoes"><button class="pri" id="aOk">Testar e salvar</button><button type="button" data-fecha>Fechar</button><button type="button" class="ruim" id="aDel">Remover</button></div>
+</form></dialog>
+
+<dialog id="dInst"><h2>Instalar no aparelho</h2><p id="iTxt"></p><div class="acoes"><button data-fecha class="pri">Entendi</button></div></dialog>
+<div id="aviso" role="status" hidden></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
